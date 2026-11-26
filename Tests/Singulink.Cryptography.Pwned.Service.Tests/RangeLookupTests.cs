@@ -286,7 +286,7 @@ public sealed class RangeLookupTests : IDisposable
                 (await _store.LookupAsync(entry.GetHash(Prefix))).ShouldBe(new RangeLookupResult(RangeLookupStatus.Found, entry.Count));
                 Interlocked.Increment(ref lookups);
             }
-        }))];
+        })),];
 
         try
         {

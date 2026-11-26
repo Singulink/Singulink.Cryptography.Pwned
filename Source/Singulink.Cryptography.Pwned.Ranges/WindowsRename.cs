@@ -33,14 +33,14 @@ internal static class WindowsRename
     /// </summary>
     public static bool TryReplace(string source, string destination)
     {
-        using SafeFileHandle handle = CreateFileW(source, Delete | Synchronize, ShareAll, IntPtr.Zero, OpenExisting, 0, IntPtr.Zero);
+        using SafeFileHandle handle = CreateFileW(source, Delete | Synchronize, ShareAll, nint.Zero, OpenExisting, 0, nint.Zero);
 
         if (handle.IsInvalid)
             throw CreateException(Marshal.GetLastPInvokeError(), source);
 
         // FILE_RENAME_INFO: flags (padded to pointer size), root directory handle, file name length in bytes, file name.
         byte[] name = Encoding.Unicode.GetBytes(destination);
-        int lengthOffset = IntPtr.Size * 2;
+        int lengthOffset = nint.Size * 2;
         int nameOffset = lengthOffset + sizeof(uint);
         byte[] info = new byte[nameOffset + name.Length + sizeof(char)];
 
@@ -67,7 +67,7 @@ internal static class WindowsRename
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
     private static extern SafeFileHandle CreateFileW(
-        string fileName, uint desiredAccess, uint shareMode, IntPtr securityAttributes, uint creationDisposition, uint flagsAndAttributes, IntPtr templateFile);
+        string fileName, uint desiredAccess, uint shareMode, nint securityAttributes, uint creationDisposition, uint flagsAndAttributes, nint templateFile);
 
     [DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

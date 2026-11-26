@@ -114,8 +114,9 @@ public sealed class RangeSynchronizer
 
         TimeSpan duration = time.GetElapsedTime(pass.RunStartTimestamp);
 
-        RangeSyncOutcome outcome = cancellationToken.IsCancellationRequested ? RangeSyncOutcome.Canceled :
-            pass.IsAborted || error is not null ? RangeSyncOutcome.Aborted : RangeSyncOutcome.Completed;
+        RangeSyncOutcome outcome = cancellationToken.IsCancellationRequested
+            ? RangeSyncOutcome.Canceled
+            : pass.IsAborted || error is not null ? RangeSyncOutcome.Aborted : RangeSyncOutcome.Completed;
 
         RangeSyncState? newState = null;
 
