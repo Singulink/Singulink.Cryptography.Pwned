@@ -312,7 +312,8 @@ public sealed class RangeFetcherTests : IDisposable
 
         RangeFetcher fetcher = CreateFetcher();
         Task<RangeLookupResult>[] lookups = [.. Enumerable.Range(0, PrefixCount)
-            .Select(p => Task.Run(() => fetcher.LookupAsync(_server.GetEntries(p)[p % 50].GetHash(p)).AsTask())),];
+            .Select(p => Task.Run(() => fetcher.LookupAsync(_server.GetEntries(p)[p % 50].GetHash(p)).AsTask())),
+        ];
 
         var syncStore = new RangeStore(_folder.Path, PrefixCount, _logger);
         RangeSyncResult syncResult = await CreateSynchronizer(syncStore).RunPassAsync(RangeSyncPassKind.Full);
