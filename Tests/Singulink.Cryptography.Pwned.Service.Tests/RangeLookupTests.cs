@@ -277,16 +277,17 @@ public sealed class RangeLookupTests : IDisposable
         using var cts = new CancellationTokenSource();
         int lookups = 0;
 
-        Task[] readers = [.. Enumerable.Range(0, 4).Select(seed => Task.Run(async () => {
-            var readerRandom = new Random(seed);
+        Task[] readers = [
+            .. Enumerable.Range(0, 4).Select(seed => Task.Run(async () => {
+                var readerRandom = new Random(seed);
 
-            while (!cts.IsCancellationRequested)
-            {
-                RangeEntry entry = common[readerRandom.Next(common.Length)];
-                (await _store.LookupAsync(entry.GetHash(Prefix))).ShouldBe(new RangeLookupResult(RangeLookupStatus.Found, entry.Count));
-                Interlocked.Increment(ref lookups);
-            }
-        })),
+                while (!cts.IsCancellationRequested)
+                {
+                    RangeEntry entry = common[readerRandom.Next(common.Length)];
+                    (await _store.LookupAsync(entry.GetHash(Prefix))).ShouldBe(new RangeLookupResult(RangeLookupStatus.Found, entry.Count));
+                    Interlocked.Increment(ref lookups);
+                }
+            })),
         ];
 
         try
